@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo 设计方案提案</title>
+    
+    
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --accent: #8b5cf6;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 900;
+            font-size: 1.5em;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* 英雄区 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-1);
+            position: relative;
+            overflow: hidden;
+            padding: 100px 30px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(180deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 0.9em;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 4.5em;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.4em;
+            opacity: 0.95;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px 25px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* 通用区块 */
+        .section {
+            padding: 100px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-label {
+            display: inline-block;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            font-size: 0.9em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 3em;
+            font-weight: 900;
+            color: var(--dark);
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2em;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 项目背景 */
+        .bg-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .bg-card {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .bg-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .bg-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            margin-bottom: 25px;
+        }
+
+        .bg-icon.purple { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .bg-icon.pink { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .bg-icon.blue { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+
+        .bg-card h3 {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .bg-card p {
+            color: var(--gray);
+            line-height: 1.9;
+        }
+
+        /* 设计理念 */
+        .concept-section {
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .concept-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .concept-section .section-title {
+            color: white;
+        }
+
+        .concept-section .section-subtitle {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .concept-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 45px 35px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .concept-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .concept-number {
+            font-size: 4em;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .concept-card h3 {
+            color: white;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .concept-card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+        }
+
+        /* 方案展示 */
+        .proposal-card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            margin-bottom: 60px;
+            transition: all 0.4s ease;
+        }
+
+        .proposal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        .proposal-header {
+            padding: 50px;
+            background: var(--gradient-1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .proposal-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .proposal-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            padding: 12px 30px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .proposal-header h2 {
+            color: white;
+            font-size: 2.5em;
+            font-weight: 900;
+            position: relative;
+        }
+
+        .proposal-body {
+            padding: 50px;
+        }
+
+        .logo-main {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 24px;
+            margin-bottom: 40px;
+        }
+
+        .logo-main img {
+            max-width: 450px;
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transition: transform 0.4s ease;
+            cursor: pointer;
+        }
+
+        .logo-main img:hover {
+            transform: scale(1.03);
+        }
+
+        .concept-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .concept-box h3 {
+            color: var(--primary-dark);
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .concept-box p {
+            color: var(--dark);
+            line-height: 1.9;
+            font-size: 1.05em;
+        }
+
+        .applications h3 {
+            font-size: 1.6em;
+            margin-bottom: 30px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 25px;
+        }
+
+        .app-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            background: white;
+        }
+
+        .app-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .app-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .app-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .app-card .caption {
+            background: white;
+            padding: 20px 25px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--dark);
+            border-top: 3px solid var(--primary);
+        }
+
+        /* 下一步 */
+        .next-section {
+            background: var(--gradient-1);
+            border-radius: 32px;
+            padding: 70px 50px;
+            margin: 60px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .next-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+
+        .next-section .section-header {
+            position: relative;
+            z-index: 1;
+        }
+
+        .next-section .section-title {
+            color: white;
+        }
+
+        .next-section .section-subtitle {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            padding: 35px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: white;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6em;
+            font-weight: 900;
+            margin: 0 auto 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .step-card h3 {
+            color: white;
+            font-size: 1.2em;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95em;
+            line-height: 1.7;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        .footer-logo {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .footer p {
+            font-size: 0.95em;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8em;
+            }
+
+            .hero p {
+                font-size: 1.1em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .proposal-header {
+                padding: 35px;
+            }
+
+            .proposal-body {
+                padding: 30px;
+            }
+
+            .app-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🦞 Logo Proposal</div>
+            <ul class="nav-links">
+                <li><a href="#background">项目背景</a></li>
+                <li><a href="#concept">设计理念</a></li>
+                <li><a href="#proposals">方案展示</a></li>
+                <li><a href="#next">下一步</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🎨 品牌视觉识别系统</div>
+            <h1>Logo 设计方案提案</h1>
+            <p>三个独特设计方案，为品牌注入视觉灵魂</p>
+            <div class="hero-meta">
+                <div class="hero-meta-item">
+                    <span>📅</span>
+                    <span>2026 年 4 月 21 日</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span>📝</span>
+                    <span>版本 v2.0</span>
+                </div>
+                <div class="hero-meta-item">
+                    <span>🦞</span>
+                    <span>设计：小龙虾</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目背景 -->
+    <section id="background" class="section">
+        <div class="section-header">
+            <div class="section-label">Project Background</div>
+            <h2 class="section-title">项目背景</h2>
+            <p class="section-subtitle">了解品牌核心，打造精准视觉表达</p>
+        </div>
+        <div class="bg-grid">
+            <div class="bg-card">
+                <div class="bg-icon purple">🏢</div>
+                <h3>品牌/产品</h3>
+                <p>[待填写] 品牌名称、产品定位、核心业务描述。讲述品牌故事，明确市场定位。</p>
+            </div>
+            <div class="bg-card">
+                <div class="bg-icon pink">🎯</div>
+                <h3>设计目标</h3>
+                <p>[待填写] 希望通过 Logo 传达的核心价值和品牌调性。明确设计要解决的问题。</p>
+            </div>
+            <div class="bg-card">
+                <div class="bg-icon blue">👥</div>
+                <h3>目标受众</h3>
+                <p>[待填写] 主要用户群体、年龄层、使用场景。理解受众才能打动人心。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 设计理念 -->
+    <section id="concept" class="section concept-section">
+        <div class="section-header">
+            <div class="section-label">Design Philosophy</div>
+            <h2 class="section-title">设计理念</h2>
+            <p class="section-subtitle">每个细节都经过深思熟虑，传递品牌核心价值</p>
+        </div>
+        <div class="concept-grid">
+            <div class="concept-card">
+                <div class="concept-number">01</div>
+                <h3>关键词 1</h3>
+                <p>[待填写] 核心设计理念的第一个关键词及其诠释</p>
+            </div>
+            <div class="concept-card">
+                <div class="concept-number">02</div>
+                <h3>关键词 2</h3>
+                <p>[待填写] 核心设计理念的第二个关键词及其诠释</p>
+            </div>
+            <div class="concept-card">
+                <div class="concept-number">03</div>
+                <h3>关键词 3</h3>
+                <p>[待填写] 核心设计理念的第三个关键词及其诠释</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 方案展示 -->
+    <section id="proposals" class="section">
+        <div class="section-header">
+            <div class="section-label">Design Proposals</div>
+            <h2 class="section-title">方案展示</h2>
+            <p class="section-subtitle">三个独特设计方案，各有千秋</p>
+        </div>
+
+        <!-- 方案 A -->
+        <div class="proposal-card">
+            <div class="proposal-header">
+                <span class="proposal-badge">方案 A</span>
+                <h2>[方案名称 - 待填写]</h2>
+            </div>
+            <div class="proposal-body">
+                <div class="logo-main">
+                    <img src="https://placehold.co/900x700/6366f1/ffffff?text=Logo+A+主视觉" alt="Logo A 主视觉">
+                </div>
+                <div class="concept-box">
+                    <h3>💡 设计理念</h3>
+                    <p>[待填写] 方案 A 的核心设计思路、创意来源、象征意义。详细描述设计背后的思考和故事。</p>
+                </div>
+                <div class="applications">
+                    <h3>🖼️ 应用示意</h3>
+                    <div class="app-grid">
+                        <div class="app-card">
+                            <img src="https://placehold.co/700x500/f1f5f9/64748b?text=应用场景+1" alt="应用场景 1">
+                            <div class="caption">应用场景 1</div>
+                        </div>
+                        <div class="app-card">
+                            <img src="https://placehold.co/700x500/f1f5f9/64748b?text=应用场景+2" alt="应用场景 2">
+                            <div class="caption">应用场景 2</div>
+                        </div>
+                        <div class="app-card">
+                            <img src="https://placehold.co/700x500/f1f5f9/64748b?text=应用场景+3" alt="应用场景 3">
+                            <div class="caption">应用场景 3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 方案 B -->
+        <div class="proposal-card">
+            <div class="proposal-header" style="background: var(--gradient-2);">
+                <span class="proposal-badge">方案 B</span>
+                <h2>[方案名称 - 待填写]</h2>
+            </div>
+            <div class="proposal-body">
+                <div class="logo-main">
+                    <img src="https://placehold.co/900x700/ec4899/ffffff?text=Logo+B+主视觉" alt="Logo B 主视觉">
+                </div>
+                <div class="concept-box" style="background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%); border-left-color: #ec4899;">
+                    <h3 style="color: #db2777;">💡 设计理念</h3>
+                    <p>[待填写] 方案 B 的核心设计思路、创意来源、象征意义。详细描述设计背后的思考和故事。</p>
+                </div>
+                <div class="applications">
+                    <h3>🖼️ 应用示意</h3>
+                    <div class="app-grid">
+                        <div class="app-card">
+                            <img src="https://placehold.co/700x500/fdf2f8/db2777?text=应用场景+1" alt="应用场景 1">
+                            <div class="caption">应用场景 1</div>
+                        </div>
+                        <div class="app-card">
+                            <img src="https://placehold.co/700x500/fdf2f8/db2777?text=应用场景+2" alt="应用场景 2">
+                            <div class="caption">应用场景 2</div>
+                        </div>
+                        <div class="app-card">
+                            <img src="https://placehold.co/700x500/fdf2f8/db2777?text=应用场景+3" alt="应用场景 3">
+                            <div class="caption">应用场景 3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 方案 C -->
+        <div class="proposal-card">
+            <div class="proposal-header" style="background: var(--gradient-3);">
+                <span class="proposal-badge">方案 C</span>
+                <h2>[方案名称 - 待填写]</h2>
+            </div>
+            <div class="proposal-body">
+                <div class="logo-main">
+                    <img src="https://placehold.co/900x700/0ea5e9/ffffff?text=Logo+C+主视觉" alt="Logo C 主视觉">
+                </div>
+                <div class="concept-box" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-left-color: #0ea5e9;">
+                    <h3 style="color: #0284c7;">💡 设计理念</h3>
+                    <p>[待填写] 方案 C 的核心设计思路、创意来源、象征意义。详细描述设计背后的思考和故事。</p>
+                </div>
+                <div class="applications">
+                    <h3>🖼️ 应用示意</h3>
+                    <div class="app-grid">
+                        <div class="app-card">
+                            <img src="https://placehold.co/700x500/f0f9ff/0284c7?text=应用场景+1" alt="应用场景 1">
+                            <div class="caption">应用场景 1</div>
+                        </div>
+                        <div class="app-card">
+                            <img src="https://placehold.co/700x500/f0f9ff/0284c7?text=应用场景+2" alt="应用场景 2">
+                            <div class="caption">应用场景 2</div>
+                        </div>
+                        <div class="app-card">
+                            <img src="https://placehold.co/700x500/f0f9ff/0284c7?text=应用场景+3" alt="应用场景 3">
+                            <div class="caption">应用场景 3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 下一步 -->
+    <section id="next" class="section">
+        <div class="next-section">
+            <div class="section-header">
+                <div class="section-label" style="background: rgba(255,255,255,0.2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Next Steps</div>
+                <h2 class="section-title">下一步</h2>
+                <p class="section-subtitle">携手推进，打造完美品牌视觉</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>收集反馈</h3>
+                    <p>查阅三个方案并提供修改意见或偏好选择</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>方案优化</h3>
+                    <p>根据反馈进行细节调整和视觉优化</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>最终定稿</h3>
+                    <p>确认最终方案并准备交付文件</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>交付物</h3>
+                    <p>提供多格式源文件及使用规范文档</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-logo">🦞</div>
+        <p>本提案由 小龙虾 AI 助理生成 | 2026 年 4 月</p>
+        <p style="margin-top: 15px; opacity: 0.6; font-size: 0.85em;">Designed with ❤️ for 萍哥</p>
+    </footer>
+</body>
+</html>
